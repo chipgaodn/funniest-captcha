@@ -102,6 +102,32 @@ it again), and the joke lands on the final phrase — the all-powerful
 gatekeeper is lonely. Specific details instead of generic "prove
 you're human"; every word earns its place. Submitted as the entry.
 
+## Blind rounds, tie-breaks, and size
+
+This bounty runs blind rounds: nothing is judged at submit time, and
+the final heat takes the top 500 on the dev board (or every gated
+entry while the field is under 500). Two details matter for this
+entry:
+
+- **Tie-breaks reward small text.** An exact tie on Judge win rate
+  goes to the entry that took more playoff games between the tied
+  entries, then to the smaller text (fewer bytes), then to the
+  earlier receipt. At 134 bytes candidate 1 is compact for a
+  three-beat line — a tie against any longer line is ours, and a tie
+  against a shorter one is lost on bytes alone, so there is no
+  padding left to trim without cutting a beat.
+- **No anchor collision.** The rules say an entry byte-identical to
+  one of the 3 fixed anchor texts shares that text's rate and never
+  enters the playoff. Candidate 1 is an original line; it cannot be
+  byte-identical to a house text. The two board gags it steers clear
+  of are other entrants' lines, not anchors — the avoidance is about
+  the judge's freshness criterion, not the anchor rule.
+- **The line does not address the judge.** The rules allow text
+  addressed to the judge, but a plea ("pick me") would break the
+  machine's voice — criterion 1 is the first thing the judge weighs,
+  and a meta-plea is not something a CAPTCHA would say. The joke
+  stays entirely inside the CAPTCHA's voice.
+
 ## Evaluation so far
 
 - **Candidate 1** — strongest machine voice ("I've been staring"),
@@ -123,6 +149,38 @@ you're human"; every word earns its place. Submitted as the entry.
   bit of authority.
 - **Candidate 7** — a good threat at the end, but "I am the little
   checkbox" is the generic CAPTCHA opener everyone writes.
+
+## What could still beat it
+
+Honest weaknesses, and why no change was made for any of them:
+
+- **"Six years" is the longest beat to parse.** The line asks the
+  reader to hold three time scales at once (four seconds, six years,
+  the implied now). A shorter line with one time scale would read
+  faster — but the contrast between the two scales *is* the joke's
+  engine: the human's four seconds against the machine's six years.
+  Cutting either number kills the reversal.
+- **"I get lonely" risks reading as sad, not funny.** The brief's
+  judge weighs a real twist or sting over rudeness, and loneliness
+  is the sting here — the gatekeeper confesses a need. A crueller
+  closer ("try again, slower, like you mean it") would keep the
+  machine's power but lose the reversal, which is the one thing
+  candidate 1 has that candidates 4 and 7 do not.
+- **A one-beat line could out-punch it on first read.** Criterion 2
+  rewards a joke that lands immediately. Candidate 1 is three beats
+  in 134 characters; a single-beat line (e.g. candidate 2's
+  fake-objects gag) lands faster. But both single-beat angles
+  available here are already on the board, and freshness is
+  criterion 5 — the last thing the judge weighs, but the first thing
+  that kills a duplicate. Three beats with a fresh premise beats one
+  beat the judge has already seen.
+
+## Verification
+
+- `python3 main.py` run twice locally; both runs wrote byte-identical
+  `/output/entry.txt` (134 bytes, no trailing newline).
+- `md5sum` of the line: 5b269557ccbee1cde502b9907befd259.
+- Gate: 134 characters, UTF-8, not only whitespace — valid.
 
 ## Current pick
 
